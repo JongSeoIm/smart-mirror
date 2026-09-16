@@ -10,9 +10,6 @@
   <img src="https://img.shields.io/badge/Spotify-1DB954?style=flat-square&logo=spotify&logoColor=white" alt="Spotify">
 </p>
 
-> 이 저장소는 3인 팀 설계 프로젝트를 공개 포트폴리오 형태로 정리하는 작업 공간입니다.
-> 현재 원본 실행 코드와 실제 설정 파일은 확보되지 않아, 재현 가능한 코드 저장소가 아닌 프로젝트 기록과 공개용 설정 템플릿을 제공합니다.
-
 - 진행 기간: 2024년 1학기
 - 참여 인원: 3명
 
@@ -41,10 +38,10 @@
 | 구성 요소 | 역할 | 확인된 구성 |
 | --- | --- | --- |
 | 화면 플랫폼 | 정보를 표시하는 미러 UI 구성 | Raspberry Pi 4, MagicMirror, 7인치 터치스크린 |
-| 외관 | 화면을 거울처럼 보이게 하는 구조물 | 하프 미러 필름, 액자, 아크릴판 |
+| 외관 | 화면을 거울처럼 보이는 구조물 | 하프 미러 필름, 액자, 아크릴판 |
 | 생활 정보 | 시간·일정·뉴스·환경 정보 표시 | 시계, Google Calendar, RSS, 날씨·미세먼지 모듈 |
 | 음성·음악 | 음성 명령과 음악 재생 구성 | USB 마이크·스피커, Google Assistant, Spotify |
-| 외부 서비스 | 사용자 정보와 환경 데이터 연결 | Google Calendar, Google Photos, OpenWeather, Air Quality API |
+| 외부 서비스 | 사용자 정보와 환경 데이터 연결 | Google Calendar, OpenWeather, Air Quality API |
 
 ## 핵심 기능과 확인 가능한 결과
 
