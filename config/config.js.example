@@ -1,0 +1,50 @@
+/*
+ * Public template only — not the original project configuration.
+ * Copy to config.js locally, then replace placeholders with your own values.
+ * Never commit config.js, OAuth credentials, tokens, or private calendar URLs.
+ */
+
+const config = {
+  address: "localhost",
+  port: 8080,
+  language: "ko",
+  timeFormat: 24,
+  units: "metric",
+
+  modules: [
+    {
+      module: "clock",
+      position: "top_left"
+    },
+    {
+      module: "calendar",
+      header: "일정",
+      position: "top_left",
+      config: {
+        calendars: [
+          {
+            symbol: "calendar",
+            // Set your private iCal URL locally. Do not commit it.
+            url: "<PRIVATE_ICAL_URL>"
+          }
+        ]
+      }
+    },
+    {
+      module: "newsfeed",
+      position: "bottom_bar",
+      config: {
+        feeds: [
+          {
+            title: "뉴스",
+            url: "<RSS_FEED_URL>"
+          }
+        ]
+      }
+    }
+  ]
+};
+
+if (typeof module !== "undefined") {
+  module.exports = config;
+}

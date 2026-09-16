@@ -1,0 +1,20 @@
+# MagicMirror runtime and locally installed dependencies
+node_modules/
+logs/
+*.log
+
+# Private runtime configuration and credentials
+config/config.js
+config/credentials.json
+config/token.json
+*.env
+.env.*
+!.env.example
+
+# Raspberry Pi / editor artifacts
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Do not publish private course artifacts or unreviewed source documents.
+private/
