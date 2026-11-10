@@ -10,7 +10,7 @@
   <img src="https://img.shields.io/badge/Spotify-1DB954?style=flat-square&logo=spotify&logoColor=white" alt="Spotify">
 </p>
 
-- 진행 기간: 2024년 1학기
+- 진행 기간: 2024.03–2024.06
 - 참여 인원: 3명
 
 ![Smart Mirror 최종 시연 화면](assets/smart-mirror-demo-redacted.png)
