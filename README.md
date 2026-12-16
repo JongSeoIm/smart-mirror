@@ -83,3 +83,7 @@ Raspberry Pi 4, 7인치 터치스크린, USB 마이크·스피커, 하프 미러
 - 역설계 단계에서 참고한 선배 팀의 자료는 출처와 재사용 권한을 확인하기 전 공개하지 않습니다.
 - 원본 수업 산출물은 비공개로 보관하며, 공개 자료 선별 기준은 [docs/ARTIFACTS.md](docs/ARTIFACTS.md)를 따릅니다.
 - [MagicMirror²](https://github.com/MagicMirrorOrg/MagicMirror) 및 서드파티 모듈은 각 원 저장소의 라이선스와 설치 안내를 따릅니다.
+
+---
+
+© 2024 Smart Mirror 프로젝트 참여자. All rights reserved. 자세한 내용은 [LICENSE](LICENSE)를 참고하세요.
