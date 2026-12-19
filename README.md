@@ -10,12 +10,8 @@
   <img src="https://img.shields.io/badge/Spotify-1DB954?style=flat-square&logo=spotify&logoColor=white" alt="Spotify">
 </p>
 
-- 진행 기간: 2024.03–2024.06
+- 진행 기간: 2024.03 – 2024.06
 - 참여 인원: 3명
-
-![Smart Mirror 최종 시연 화면](assets/smart-mirror-demo-redacted.png)
-
-> 2024년 최종 시연 당시 촬영한 스마트 미러 화면입니다. 개인 일정과 콘텐츠 정보는 공개용 이미지에서 가렸습니다.
 
 ## 문제와 목적
 
@@ -23,58 +19,67 @@
 
 ## 프로젝트 진행
 
-### 역설계 · 단기 분석 및 재현
-
-선배 팀의 Google Assistant 기반 IoT 프로젝트를 제한된 기간에 분석·재현했습니다. Raspberry Pi 환경 설정, 센서·입출력 장치 연결, 음성 인터페이스와 API 연동 방식을 학습하기 위한 단계였습니다.
-
-선배 팀의 원본 코드·발표자료·매뉴얼은 이 저장소에 포함하지 않으며, 역설계 결과를 팀의 재설계 결과로 표현하지 않습니다.
-
-### 재설계 · Smart Mirror 구현
-
-역설계 경험을 바탕으로 팀이 스마트 미러의 요구사항과 기능 구성을 새로 정의해 수개월간 구현했습니다. 아래 내용은 최종 발표·보고 자료에서 확인한 재설계 범위입니다.
+<table align="center">
+  <thead>
+    <tr><th width="240">단계</th><th width="960">내용</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><b>역설계&nbsp;·&nbsp;분석과&nbsp;재현</b></td><td>선배 팀의 Google Assistant 기반 IoT 프로젝트를 제한된 기간에 분석·재현했습니다.<br>Raspberry Pi 설정, 입출력 장치 연결, 음성 인터페이스와 API 연동을 익히는 단계였습니다.<br>선배 팀의 원본 코드·발표자료·매뉴얼은 저장소에 포함하지 않습니다.</td></tr>
+    <tr><td><b>재설계&nbsp;·&nbsp;Smart&nbsp;Mirror&nbsp;구현</b></td><td>역설계 경험을 바탕으로 요구사항과 기능 구성을 새로 정의해 구현했습니다.<br>아래 내용은 최종 발표·보고 자료에서 확인한 재설계 범위입니다.</td></tr>
+  </tbody>
+</table>
 
 ## 시스템 구조
 
-| 구성 요소 | 역할 | 확인된 구성 |
-| --- | --- | --- |
-| 화면 플랫폼 | 정보를 표시하는 미러 UI 구성 | Raspberry Pi 4, MagicMirror, 7인치 터치스크린 |
-| 외관 | 화면을 거울처럼 보이는 구조물 | 하프 미러 필름, 액자, 아크릴판 |
-| 생활 정보 | 시간·일정·뉴스·환경 정보 표시 | 시계, Google Calendar, RSS, 날씨·미세먼지 모듈 |
-| 음성·음악 | 음성 명령과 음악 재생 구성 | USB 마이크·스피커, Google Assistant, Spotify |
-| 외부 서비스 | 사용자 정보와 환경 데이터 연결 | Google Calendar, OpenWeather, Air Quality API |
+<table align="center">
+  <thead>
+    <tr><th width="200">구성 요소</th><th width="450">역할</th><th width="550">구성</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>화면 플랫폼</td><td>정보를 표시하는 미러 UI 구성</td><td>Raspberry Pi 4, MagicMirror, 7인치 터치스크린</td></tr>
+    <tr><td>외관</td><td>화면을 거울처럼 보이는 구조물</td><td>하프 미러 필름, 액자, 아크릴판</td></tr>
+    <tr><td>생활 정보</td><td>시간·일정·뉴스·환경 정보 표시</td><td>시계, Google Calendar, RSS, 날씨·미세먼지 모듈</td></tr>
+    <tr><td>음성·음악</td><td>음성 명령과 음악 재생 구성</td><td>USB 마이크·스피커, Google Assistant, Spotify</td></tr>
+    <tr><td>외부 서비스</td><td>사용자 정보와 환경 데이터 연결</td><td>Google Calendar, OpenWeather, Air Quality API</td></tr>
+  </tbody>
+</table>
 
-## 핵심 기능과 확인 가능한 결과
+## 핵심 기능
 
-### 정보 표시
+**정보 표시**
+- 현재 시각과 날짜, 사용자 일정, 뉴스 RSS, 날씨와 미세먼지 정보를 미러 화면에 표시했습니다.
+- 발표 자료에는 사진·웹 뷰어를 포함한 화면 확장 기능도 제시되어 있습니다.
 
-현재 시각과 날짜, 사용자 일정, 뉴스 RSS, 날씨와 미세먼지 정보를 미러 화면에 표시하도록 구성했습니다. 발표 자료에는 사진·웹 뷰어를 포함한 화면 확장 기능도 제시되어 있습니다.
+**음성 명령과 음악 재생**
+- Google Assistant 모듈로 음성 명령을 처리하고, Spotify 모듈로 음악 재생을 구성했습니다.
+- 이를 위해 USB 마이크와 스피커를 Raspberry Pi에서 입출력 장치로 설정했습니다.
 
-### 음성 인터페이스와 음악 재생
-
-Google Assistant 모듈을 이용해 음성 명령을 처리하고, Spotify 모듈을 이용한 음악 재생을 구성했습니다. 이를 위해 USB 마이크와 스피커의 입력·출력 장치를 Raspberry Pi에서 설정했습니다.
-
-### 하드웨어 조립
-
-Raspberry Pi 4, 7인치 터치스크린, USB 마이크·스피커, 하프 미러 필름과 프레임을 조합해 스마트 미러 형태의 결과물을 제작했습니다.
+**하드웨어 조립**
+- Raspberry Pi 4, 7인치 터치스크린, 마이크·스피커, 하프 미러 필름과 프레임으로 제작했습니다.
 
 ## 실제 시연 화면
 
-아래 이미지는 2024년 최종 발표자료에 포함된 시연 영상의 대표 프레임입니다. 개인 일정과 음악·뉴스 콘텐츠는 공개용 이미지에서 가렸습니다.
+아래 이미지는 2024년 최종 발표자료에 포함된 시연 영상의 대표 프레임이며, 개인 일정과 콘텐츠 정보는 가렸습니다.
 
-| 음악 재생 | 날씨 조회 | 음성 대화 |
-| --- | --- | --- |
-| ![음악 재생 시연](assets/demo-music-playback-redacted.png) | ![날씨 조회 시연](assets/demo-weather-query-redacted.png) | ![음성 대화 시연](assets/demo-voice-assistant-redacted.png) |
+<table align="center">
+  <thead>
+    <tr><th width="400">음악 재생</th><th width="400">날씨 조회</th><th width="400">음성 대화</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center"><img src="assets/demo-music-playback-redacted.png" alt="음악 재생 시연" width="100%"></td>
+      <td align="center"><img src="assets/demo-weather-query-redacted.png" alt="날씨 조회 시연" width="100%"></td>
+      <td align="center"><img src="assets/demo-voice-assistant-redacted.png" alt="음성 대화 시연" width="100%"></td>
+    </tr>
+  </tbody>
+</table>
 
 ## 내가 담당한 역할
-
-임종서의 담당 범위는 다음과 같습니다.
 
 - 라즈베리파이 OS·네트워크 설정과 USB 마이크·스피커(ALSA) 입출력 설정
 - MagicMirror 모듈 배치와 설정(`config.js`)
 - Google Calendar·날씨·미세먼지 API 연동, Google Assistant·Spotify 연동 설정 지원
 - 설치 매뉴얼 작성
-
-최종 결과물은 팀의 공동 산출물입니다. 위 목록은 팀 전체 기능을 개인 성과로 표현하지 않고, 문서로 확인되는 담당 범위만 구분한 것입니다.
 
 ## 제한 사항과 출처
 
